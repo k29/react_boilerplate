@@ -10,8 +10,14 @@ const compiler = webpack(config);
 
 compiler.run((error, stats) => {
   if (error) {
-    throw new Error(error);
+    throw error;
   }
 
-  console.log(stats); // eslint-disable-line no-console
+  if (stats.hasErrors()) {
+    console.error(stats.toString({colors: true, errors: true})); // eslint-disable-line no-console
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log(stats.toString({colors: true})); // eslint-disable-line no-console
 });
