@@ -9,7 +9,7 @@ require('./favicon.ico'); // Tell webpack to load favicon.ico
 
 render(
   <AppContainer>
-    <Root history={history} />
+    <Root />
   </AppContainer>,
   document.getElementById('app')
 );
@@ -19,7 +19,7 @@ if (module.hot) {
     const NewRoot = require('./components/Root').default;
     render(
       <AppContainer>
-        <NewRoot history={history} />
+        <NewRoot />
       </AppContainer>,
       document.getElementById('app')
     );
